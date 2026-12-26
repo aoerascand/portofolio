@@ -1,173 +1,148 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { ArrowRight, Code2 } from "lucide-react";
+
+const FEATURED_PROJECTS = [
+  {
+    title: "Kelola-Resto",
+    description: "A restaurant cashier system with menu management and reporting.",
+    image: "project/resto/1.png",
+    alt: "Dashboard for the Kelola-Resto cashier system",
+    technologies: ["Laravel", "PHP", "MySQL"],
+  },
+  {
+    title: "Company Profile",
+    description: "A company website with information pages and an admin dashboard.",
+    image: "project/company/1.png",
+    alt: "Company Profile website homepage",
+    technologies: ["React", "Laravel", "JavaScript"],
+  },
+  {
+    title: "Website Aspirasi",
+    description: "A digital platform for students to share feedback with their school.",
+    image: "project/aspirasi/1.png",
+    alt: "Digital student aspiration website",
+    technologies: ["Laravel", "PHP", "MySQL"],
+  },
+];
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
   useEffect(() => {
     window.scrollTo(0, 0);
-    const timer = setTimeout(() => {
-      setLoaded(true);
-    }, 100);
-    return () => clearTimeout(timer);
   }, []);
-
-  // Animation variants untuk text elements
-  const textVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (custom) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        delay: custom * 0.15,
-        ease: [0.25, 0.4, 0.25, 1], // cubic-bezier untuk smooth easing
-      },
-    }),
-  };
-
-  // Animation variants untuk image
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8, rotate: -5 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 1,
-        delay: 0.3,
-        ease: [0.34, 1.56, 0.64, 1], // elastic ease
-      },
-    },
-  };
 
   return (
     <>
-      {/* HERO SECTION */}
-      <section className="min-h-[90vh] flex flex-col-reverse md:flex-row items-center justify-between px-6 md:px-24 gap-12 bg-gradient-to-br from-emerald-50 via-emerald-100 to-green-50 relative overflow-hidden">
-        
-        {/* Background Decoration */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.4, scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="absolute top-20 right-20 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl animate-blob"
-        />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.4, scale: 1 }}
-          transition={{ duration: 1.5, delay: 0.3, ease: "easeOut" }}
-          className="absolute bottom-20 left-20 w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"
-        />
-        
-        {/* TEXT */}
-        <div className="max-w-xl text-center md:text-left z-10">
-          {/* Badge */}
-          <motion.span
-            custom={0}
-            initial="hidden"
-            animate={loaded ? "visible" : "hidden"}
-            variants={textVariants}
-            className="inline-block mb-4 px-4 py-2 bg-emerald-900/10 text-emerald-900 rounded-full text-sm font-medium"
-          >
-            👋 Welcome to my portfolio
-          </motion.span>
-
-          {/* Title */}
-          <motion.h1
-            custom={1}
-            initial="hidden"
-            animate={loaded ? "visible" : "hidden"}
-            variants={textVariants}
-            className="text-5xl md:text-6xl font-bold mb-3 text-emerald-900"
-          >
-            Hi, I'm{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-600">
-              Radytia
-            </span>
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.h2
-            custom={2}
-            initial="hidden"
-            animate={loaded ? "visible" : "hidden"}
-            variants={textVariants}
-            className="text-2xl md:text-3xl text-emerald-700 mb-6 font-semibold"
-          >
-            Frontend Developer
-          </motion.h2>
-
-          {/* Description */}
-          <motion.p
-            custom={3}
-            initial="hidden"
-            animate={loaded ? "visible" : "hidden"}
-            variants={textVariants}
-            className="text-emerald-800 leading-relaxed text-lg mb-8"
-          >
-            I build interactive and responsive web interfaces using modern web
-            technologies like <strong>React</strong>,{" "}
-            <strong>Tailwind CSS</strong>, and <strong>JavaScript</strong>.
-          </motion.p>
-
-          {/* Buttons */}
+      <section className="bg-gradient-to-br from-emerald-50 via-emerald-100 to-green-50 px-6 py-14 md:px-12 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
           <motion.div
-            custom={4}
-            initial="hidden"
-            animate={loaded ? "visible" : "hidden"}
-            variants={textVariants}
-            className="flex gap-4 justify-center md:justify-start flex-wrap"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="order-1 text-center md:text-left"
           >
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-emerald-900/10 px-4 py-2 text-sm font-medium text-emerald-900">
+              <Code2 size={16} aria-hidden="true" />
+              Portfolio · Frontend Development
+            </span>
+
+            <h1 className="mb-3 text-5xl font-bold text-emerald-950 md:text-6xl">
+              Radytia
+            </h1>
+            <h2 className="mb-5 text-2xl font-semibold text-emerald-700 md:text-3xl">
+              Frontend Developer
+            </h2>
+            <p className="mb-8 max-w-xl text-lg leading-relaxed text-emerald-800">
+              I build responsive web experiences with React, Tailwind CSS, and
+              JavaScript, turning ideas into clear and useful interfaces.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-6 py-3 font-medium text-white transition hover:bg-emerald-800"
+              >
+                View Projects
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="rounded-lg border border-emerald-900 px-6 py-3 font-medium text-emerald-900 transition hover:bg-emerald-900 hover:text-white"
+              >
+                Contact Me
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.figure
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="order-2 mx-auto w-full max-w-sm"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}radit.jpeg`}
+              alt="Radytia, Frontend Developer"
+              className="aspect-[4/5] w-full rounded-2xl border-4 border-white object-cover shadow-xl"
+            />
+          </motion.figure>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-16 md:px-12 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-sm font-semibold text-emerald-700">
+                SELECTED WORK
+              </p>
+              <h2 className="text-3xl font-bold text-emerald-950">
+                Projects I&apos;ve built
+              </h2>
+            </div>
             <Link
               to="/projects"
-              className="px-8 py-3 bg-gradient-to-r from-emerald-700 to-emerald-900 text-white rounded-lg hover:from-emerald-600 hover:to-emerald-800 transition-all duration-300 transform hover:scale-105 hover:shadow-lg font-medium"
+              className="inline-flex items-center gap-2 font-semibold text-emerald-800 transition hover:text-emerald-600"
             >
-              View Projects
+              All projects
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
+          </div>
 
-            <Link
-              to="/contact"
-              className="px-8 py-3 border-2 border-emerald-900 text-emerald-900 rounded-lg hover:bg-emerald-900 hover:text-white transition-all duration-300 transform hover:scale-105 font-medium"
-            >
-              Contact Me
-            </Link>
-          </motion.div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {FEATURED_PROJECTS.map((project, index) => (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="overflow-hidden rounded-lg border border-emerald-100 bg-white"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}${project.image}`}
+                  alt={project.alt}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+                <div className="p-5">
+                  <h3 className="mb-2 text-xl font-semibold text-emerald-950">
+                    {project.title}
+                  </h3>
+                  <p className="mb-4 text-sm leading-relaxed text-emerald-800">
+                    {project.description}
+                  </p>
+                  <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-emerald-700">
+                    {project.technologies.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
-
-        {/* IMAGE */}
-        <motion.div
-          className="relative z-10"
-          initial="hidden"
-          animate={loaded ? "visible" : "hidden"}
-          variants={imageVariants}
-        >
-          {/* Decorative ring with smooth pulse */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.25 }}
-            transition={{
-              duration: 1,
-              delay: 0.5,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-            }}
-            className="absolute -inset-4 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 rounded-full blur"
-          />
-
-          <motion.img
-            src={`${import.meta.env.BASE_URL}radit.jpeg`}
-            alt="Radytia - Frontend Developer"
-            className="relative w-60 h-60 md:w-80 md:h-80 rounded-full object-cover shadow-2xl border-4 border-white"
-            whileHover={{
-              scale: 1.05,
-              rotate: 2,
-              transition: { duration: 0.3, ease: "easeOut" },
-            }}
-          />
-        </motion.div>
       </section>
     </>
   );

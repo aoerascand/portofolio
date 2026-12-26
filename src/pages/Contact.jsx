@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Send } from "lucide-react";
+import { Mail, MessageCircle, Send, Zap } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -23,7 +23,10 @@ export default function Contact() {
           className="inline-block mb-4"
         >
           <span className="px-4 py-2 bg-emerald-900/10 text-emerald-900 rounded-full text-sm font-medium">
-            💬 Let's Connect
+            <span className="inline-flex items-center gap-2">
+              <MessageCircle size={16} aria-hidden="true" />
+              Let's Connect
+            </span>
           </span>
         </motion.div>
 
@@ -107,9 +110,10 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="mt-10 text-sm text-emerald-600"
+          className="mt-10 text-sm text-emerald-600 inline-flex items-center justify-center gap-2"
         >
-          ⚡ I usually respond within 24 hours
+          <Zap size={16} aria-hidden="true" />
+          I usually respond within 24 hours
         </motion.p>
       </motion.div>
     </section>

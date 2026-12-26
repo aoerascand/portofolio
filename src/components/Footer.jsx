@@ -28,7 +28,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://instagram.com/rradyy7_"
+            href="https://instagram.com/itsraady"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition"

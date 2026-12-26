@@ -1,26 +1,37 @@
 import { motion } from "framer-motion";
+import { Atom, BookOpen, Palette, Code2, Zap, Globe, Puzzle, Users, Clock, RefreshCw } from "lucide-react";
 
-const SKILLS = [
-  { name: "React", level: 70, icon: "⚛️", color: "from-cyan-500 to-blue-500" },
-  { name: "Laravel", level: 90, icon: "📘", color: "from-red-500 to-orange-500" },
-  { name: "Tailwind CSS", level: 50, icon: "🎨", color: "from-teal-500 to-cyan-500" },
-  { name: "PHP", level: 88, icon: "🐘", color: "from-indigo-500 to-purple-500" },
-  { name: "JavaScript", level: 80, icon: "⚡", color: "from-yellow-500 to-orange-500" },
-  { name: "HTML/CSS", level: 90, icon: "🌐", color: "from-orange-500 to-red-500" },
+const SKILL_GROUPS = [
+  {
+    name: "Frontend",
+    skills: [
+      { name: "React", icon: Atom },
+      { name: "Tailwind CSS", icon: Palette },
+      { name: "JavaScript", icon: Zap },
+      { name: "HTML/CSS", icon: Globe },
+    ],
+  },
+  {
+    name: "Backend",
+    skills: [
+      { name: "Laravel", icon: BookOpen },
+      { name: "PHP", icon: Code2 },
+    ],
+  },
 ];
 
 const SOFT_SKILLS = [
-  { name: "Problem Solving", icon: "🧩", description: "Analytical thinking & creative solutions" },
-  { name: "Team Collaboration", icon: "🤝", description: "Effective communication & teamwork" },
-  { name: "Time Management", icon: "⏰", description: "Prioritization & deadline oriented" },
-  { name: "Adaptability", icon: "🔄", description: "Quick learner & flexible mindset" },
+  { name: "Problem Solving", icon: Puzzle, description: "Analytical thinking & creative solutions" },
+  { name: "Team Collaboration", icon: Users, description: "Effective communication & teamwork" },
+  { name: "Time Management", icon: Clock, description: "Prioritization & deadline oriented" },
+  { name: "Adaptability", icon: RefreshCw, description: "Quick learner & flexible mindset" },
 ];
 
 const STUDY = [
   {
     school: "SMKN 64 Jakarta",
     major: "Rekayasa Perangkat Lunak",
-    year: "2023 – Present",
+    year: "2023 – 2026",
     description: "Focused on web development, software engineering, and UI/UX design principles.",
     status: "Current Student",
   },
@@ -49,7 +60,10 @@ export default function About() {
             className="inline-block mb-4"
           >
             <span className="px-4 py-2 bg-emerald-900/10 text-emerald-900 rounded-full text-sm font-medium">
-              👨‍💻 Get to know me
+              <span className="inline-flex items-center gap-2">
+                <Code2 size={16} aria-hidden="true" />
+                Get to know me
+              </span>
             </span>
           </motion.div>
 
@@ -142,36 +156,29 @@ export default function About() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {SKILLS.map((skill, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mx-auto">
+            {SKILL_GROUPS.map((group, idx) => (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                key={group.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-gradient-to-br from-white to-emerald-50 p-6 rounded-xl shadow-md hover:shadow-xl transition border border-emerald-100"
+                className="border-t border-emerald-200 pt-4"
               >
-                <div className="flex justify-between items-center mb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{skill.icon}</span>
-                    <span className="font-bold text-lg text-emerald-900">
+                <h3 className="font-semibold text-emerald-900 mb-3">
+                  {group.name}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-emerald-50 border border-emerald-100 rounded-lg text-sm font-medium text-emerald-800"
+                    >
+                      <skill.icon size={18} aria-hidden="true" />
                       {skill.name}
                     </span>
-                  </div>
-                  <span className="text-emerald-700 font-bold text-lg">
-                    {skill.level}%
-                  </span>
-                </div>
-
-                <div className="w-full bg-emerald-100 rounded-full h-3 overflow-hidden">
-                  <motion.div
-                    className={`h-full bg-gradient-to-r ${skill.color} rounded-full`}
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                  />
+                  ))}
                 </div>
               </motion.div>
             ))}
@@ -205,7 +212,9 @@ export default function About() {
                 transition={{ delay: idx * 0.1 }}
                 className="bg-white p-6 rounded-xl text-center shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border border-emerald-100"
               >
-                <div className="text-5xl mb-4">{skill.icon}</div>
+                <div className="mb-4 flex justify-center">
+                  <skill.icon size={48} className="text-emerald-700" aria-hidden="true" />
+                </div>
                 <h3 className="font-bold text-emerald-900 mb-2 text-lg">
                   {skill.name}
                 </h3>
